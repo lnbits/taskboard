@@ -21,7 +21,7 @@ Use **Reconcile** after a lost response or pending payment. Taskboard checks for
 
 ## Build and verification
 
-Use Rust 1.96.1, Node.js 24, Python 3.12 and a separate checkout of [LNbits dev at 65ac92cb](https://github.com/lnbits/lnbits/commit/65ac92cb83845e841560c122f2f4f53720c8f9ae).
+Use Rust 1.96.1, Node.js 24, Python 3.12 and a separate checkout of [LNbits dev at 19b80723](https://github.com/lnbits/lnbits/commit/19b80723d1bc3a4207b03efc76819c7825fedb83).
 
     export LNBITS_CORE_PATH=/absolute/path/to/lnbits
     (cd "$LNBITS_CORE_PATH" && uv sync --locked && npm ci --ignore-scripts && npx playwright install chromium)
