@@ -1,0 +1,150 @@
+{
+  "id": "taskboard",
+  "name": "Taskboard",
+  "short_description": "Scrum with paid tasks",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.8.0-rc1",
+  "extension_type": "wasm",
+  "admin_only": false,
+  "warning": "Development build for isolated FakeWallet testing only.",
+  "ui_routes": [
+    {
+      "path": "/taskboard",
+      "entrypoint": "ui/index.html",
+      "auth": "user"
+    },
+    {
+      "path": "/taskboard/p/{id}",
+      "entrypoint": "ui/index.html",
+      "auth": "public",
+      "path_params": {
+        "id": "id"
+      },
+      "hide_header": true,
+      "web_manifest": "/manifest/{id}"
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "POST",
+      "path": "/manage",
+      "export": "manage",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "export": "dashboard",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/view/{id}",
+      "export": "show",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "id": "id"
+      },
+      "ownerContext": {
+        "table": "entries",
+        "idParam": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/submit/{id}",
+      "export": "submit",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "id": "id"
+      },
+      "ownerContext": {
+        "table": "entries",
+        "idParam": "id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/manifest/{id}",
+      "export": "manifest",
+      "auth": "public",
+      "path_params": {
+        "id": "id"
+      },
+      "ownerContext": {
+        "table": "entries",
+        "idParam": "id"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Load your settings and records."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Persist your settings and records."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Keep concurrent changes consistent."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Check reward invoice amount, hash and expiry before payment."
+    },
+    {
+      "id": "wallet.list",
+      "description": "Choose an owned wallet."
+    },
+    {
+      "id": "wallet.pay_invoice",
+      "description": "Pay approved task rewards."
+    },
+    {
+      "id": "wallet.payments.refresh",
+      "description": "Reconcile a pending reward with its funding source."
+    },
+    {
+      "id": "wallet.payments.read",
+      "description": "Verify outgoing Taskboard payments by wallet, amount and hash during recovery."
+    }
+  ],
+  "wasm": {
+    "module": "wasm/taskboard.wasm",
+    "wit": "wasm/taskboard.wit",
+    "world": "taskboard",
+    "exports": [
+      {
+        "name": "manage",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "dashboard",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "show",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "submit",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "manifest",
+        "visibility": "public",
+        "sync": true
+      }
+    ]
+  }
+}
