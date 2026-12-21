@@ -8,7 +8,7 @@ check:
 	cargo test --locked
 	node --check static/app.js
 build:
-	cargo build --locked --release --target wasm32-wasip2
+	RUSTFLAGS="$(RUSTFLAGS) --remap-path-prefix=$(or $(CARGO_HOME),$(HOME)/.cargo)=/cargo" cargo build --locked --release --target wasm32-wasip2
 	cp $(or $(CARGO_TARGET_DIR),target)/wasm32-wasip2/release/$(ID).wasm wasm/$(ID).wasm
 package: build
 	$(PYTHON) dev/package.py
